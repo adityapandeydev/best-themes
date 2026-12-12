@@ -1,0 +1,132 @@
+{
+  "semantic": {
+    "variable": [
+      "variable", "property", "annotationMember", "property.static:python"
+    ],
+    "constant": [
+      "constant", "const", "static", "constParameter",
+      "variable.static", "variable.constant", "property.static", "property.constant",
+      "variable.readonly:go", "variable.readonly:python", "property.readonly:python",
+      "variable.readonly.global:c", "variable.readonly.global:cpp",
+      "variable.readonly.fileScope:c", "variable.readonly.fileScope:cpp",
+      "variable.readonly.globalScope:c", "variable.readonly.globalScope:cpp",
+      "macro:c", "macro:cpp"
+    ],
+    "literal": [
+      "boolean", "builtinConstant", "variable.readonly.defaultLibrary:go"
+    ],
+    "parameter": ["parameter"],
+    "self": ["selfKeyword", "selfParameter", "clsParameter"],
+    "type": [
+      "type", "class", "struct", "enum", "interface", "typeParameter",
+      "typeAlias", "union", "delegate", "selfTypeKeyword"
+    ],
+    "builtinType": [
+      "builtinType",
+      "type.defaultLibrary:go", "type.defaultLibrary:c", "type.defaultLibrary:cpp",
+      "class.builtin:python"
+    ],
+    "namespace": ["namespace"],
+    "enumMember": ["enumMember"],
+    "function": ["function", "method", "*.constructor:java", "*.constructorOrDestructor:cpp"],
+    "macro": ["macro", "macroBang"],
+    "keyword": ["keyword", "modifier"],
+    "number": ["number"],
+    "string": ["string"],
+    "escape": ["escapeSequence", "stringEscapeCharacter", "string.escapeCharacter"],
+    "formatSpecifier": ["formatSpecifier", "string.format"],
+    "lifetime": ["lifetime"],
+    "attribute": [
+      "decorator", "annotation", "attribute", "attributeBracket", "builtinAttribute", "toolAttribute",
+      "derive", "deriveHelper", "generic", "namespace.attribute",
+      "function.decorator:python", "class.decorator:python", "class.builtin.decorator:python"
+    ],
+    "comment": ["comment"],
+    "zigBuiltin": ["builtin:zig"]
+  },
+  "textmate": {
+    "variable": [
+      "variable.other.readwrite",
+      "variable.other.constant.js", "variable.other.constant.ts", "variable.other.constant.jsx", "variable.other.constant.tsx",
+      "variable.other.constant.object", "variable.other.constant.property", "variable.other.constant.object.property",
+      "variable.object.property", "variable.other.object", "variable.other.property", "variable.other.object.property", "variable.other.member",
+      "variable.other.object.property.java", "variable.other.property.java",
+      "entity.name.variable.local.cs", "entity.name.variable.field.cs", "entity.name.variable.property.cs",
+      "entity.name.function.call.initializer.cpp",
+      "meta.export variable.other.readwrite.js",
+      "meta.function.call.rust variable.other.rust",
+      "meta.indexed-name.python", "meta.item-access.python", "meta.item-access.arguments.python",
+      "meta.function-call.arguments.python", "support.variable.magic.python"
+    ],
+    "constant": [
+      "constant.other.caps", "constant.other.caps.rust", "constant.other.caps.go", "constant.other.caps.python",
+      "constant.other.caps.c", "constant.other.caps.cpp",
+      "variable.other.constant", "variable.other.constant.go", "variable.other.constant.c", "variable.other.constant.cpp",
+      "entity.name.constant", "entity.name.function.preprocessor"
+    ],
+    "parameter": [
+      "variable.parameter", "entity.name.variable.parameter", "meta.record.parameters.java"
+    ],
+    "self": [
+      "variable.language.this", "variable.language.self", "variable.language.self.rust",
+      "variable.language.special.self.python", "variable.parameter.function.language.special.self.python",
+      "variable.parameter.function.language.special.cls.python"
+    ],
+    "type": [
+      "entity.name.type", "entity.name.class", "entity.name.struct", "entity.name.enum", "entity.name.trait",
+      "entity.other.inherited-class", "support.class", "support.type.exception.python",
+      "storage.type.java", "storage.type.generic.java", "storage.type.object.array.java",
+      "meta.function.python", "meta.function.parameters.python",
+      "meta.function.python meta.indexed-name.python", "meta.function.python meta.item-access.arguments.python"
+    ],
+    "builtinType": [
+      "support.type.primitive", "support.type.builtin", "support.type.builtin.ts", "support.type.python",
+      "storage.type.primitive", "storage.type.numeric", "storage.type.built-in",
+      "storage.type.numeric.rust", "storage.type.primitive.rust"
+    ],
+    "namespace": [
+      "entity.name.namespace", "entity.name.module", "entity.name.type.module", "entity.name.type.namespace",
+      "entity.name.type.package.go", "entity.name.import.go", "entity.name.scope-resolution",
+      "storage.modifier.import.java", "storage.modifier.package.java"
+    ],
+    "enumMember": [
+      "variable.other.enummember", "constant.other.enum", "constant.other.enum.java",
+      "entity.name.variable.enum-member", "entity.name.type.option.rust", "entity.name.type.result.rust"
+    ],
+    "function": [
+      "entity.name.function", "support.function", "variable.function",
+      "support.function.builtin", "support.function.builtin.python", "support.function.magic.python",
+      "meta.function-call.generic.python"
+    ],
+    "macro": [
+      "entity.name.function.macro", "support.macro"
+    ],
+    "number": ["constant.numeric"],
+    "literal": [
+      "constant.language", "constant.language.bool", "constant.language.boolean",
+      "constant.language.null.js", "constant.language.null.ts", "constant.language.undefined.js", "constant.language.undefined.ts",
+      "constant.language.null.go", "constant.language.python"
+    ],
+    "string": ["string", "punctuation.definition.string"],
+    "escape": ["constant.character.escape"],
+    "formatSpecifier": [
+      "constant.other.placeholder", "string.quoted.double.rust constant.other.placeholder.rust",
+      "constant.character.format.placeholder", "constant.character.format.placeholder.other.python",
+      "storage.type.format.python", "meta.interpolation.rust"
+    ],
+    "lifetime": [
+      "entity.name.type.lifetime", "punctuation.definition.lifetime", "storage.modifier.lifetime.rust"
+    ],
+    "attribute": [
+      "meta.attribute.rust", "punctuation.definition.attribute.rust",
+      "meta.attribute.rust entity.name.type.rust", "meta.attribute.rust storage.type.numeric.rust",
+      "punctuation.decorator", "punctuation.decorator.ts", "meta.decorator entity.name.function", "meta.decorator variable.other.readwrite",
+      "entity.name.function.decorator.python", "punctuation.definition.decorator.python",
+      "support.token.decorator.python", "meta.function.decorator.identifier.python", "meta.function.decorator.python support.type.python",
+      "storage.type.annotation", "punctuation.definition.annotation",
+      "support.other.attribute.cpp", "entity.other.attribute"
+    ],
+    "comment": ["comment", "punctuation.definition.comment"],
+    "zigBuiltin": ["support.function.builtin.zig"]
+  }
+}

@@ -4,142 +4,318 @@
   "type": "dark",
   "semanticHighlighting": true,
   "semanticTokenColors": {
-    "parameter": "#e0687a",
-    "parameter.declaration": "#e0687a",
-    "variable": "#27c6d5",
-    "variable.declaration": "#27c6d5",
-    "variable.readonly": "#e0af68",
-    "variable.readonly.static": "#e0af68",
-    "variable.readonly:java": "#e0af68",
-    "variable.readonly:cpp": "#e0af68",
-    "variable.readonly:c": "#e0af68",
-    "variable.readonly:python": "#e0af68",
-    "variable.readonly:rust": "#e0af68",
-    "variable.readonly:go": "#e0af68",
-    "variable.readonly:zig": "#e0af68",
-    "variable.constant": "#e0af68",
-    "variable.constant:rust": "#e0af68",
-    "variable.constant:go": "#e0af68",
-    "variable.constant:c": "#e0af68",
-    "variable.constant:cpp": "#e0af68",
-    "constant": "#e0af68",
-    "constant:rust": "#e0af68",
-    "constant:go": "#e0af68",
-    "constant:c": "#e0af68",
-    "constant:cpp": "#e0af68",
-    "property": "#27c6d5",
-    "property.declaration": "#27c6d5",
-    "property.readonly": "#e0af68",
-    "property.readonly.static": "#e0af68",
-    "property:java": "#e0af68",
-    "property.readonly:java": "#e0af68",
-    "property.readonly.static:java": "#e0af68",
-    "property:go": "#27c6d5",
-    "property.declaration:go": "#27c6d5",
-    "property.readonly:go": "#27c6d5",
-    "property:c": "#27c6d5",
-    "property.declaration:c": "#27c6d5",
-    "property.readonly:c": "#27c6d5",
-    "property:cpp": "#27c6d5",
-    "property.declaration:cpp": "#27c6d5",
-    "property.readonly:cpp": "#27c6d5",
-    "property.readonly:python": "#e0af68",
-    "property.readonly:rust": "#e0af68",
-    "variable.readonly:javascript": "#27c6d5",
-    "variable.readonly:typescript": "#27c6d5",
-    "variable.readonly:javascriptreact": "#27c6d5",
-    "variable.readonly:typescriptreact": "#27c6d5",
-    "property.readonly:javascript": "#27c6d5",
-    "property.readonly:typescript": "#27c6d5",
-    "property.readonly:javascriptreact": "#27c6d5",
-    "property.readonly:typescriptreact": "#27c6d5",
-    "variable.defaultLibrary": "#89ddff",
-    "type": "#89ddff",
-    "type.defaultLibrary": "#bb9af7",
-    "class": "#89ddff",
-    "struct": "#89ddff",
-    "enum": "#89ddff",
-    "interface": "#89ddff",
-    "enumMember": "#ff9e64",
-    "enumMember.declaration": "#ff9e64",
-    "enumMember:java": "#ff9e64",
-    "enumMember:cpp": "#ff9e64",
-    "enumMember:c": "#ff9e64",
-    "enumMember.defaultLibrary": "#ff9e64",
-    "enumMember.defaultLibrary:rust": "#ff9e64",
-    "enumMember:rust": "#ff9e64",
-    "enumMember.declaration:rust": "#ff9e64",
-    "enumMember.public:rust": "#ff9e64",
-    "enumMember.declaration.public:rust": "#ff9e64",
-    "enumMember:go": "#ff9e64",
-    "function": "#7aa2f7",
-    "method": "#7aa2f7",
-    "keyword": "#bb9af7",
-    "keyword.control": "#bb9af7",
-    "keyword.controlFlow": "#bb9af7",
-    "keyword.repeat": "#bb9af7",
-    "keyword.conditional": "#bb9af7",
-    "keyword.return": "#bb9af7",
-    "modifier": "#bb9af7",
-    "selfKeyword": "#f7768e",
-    "boolean": "#c0768e",
-    "number": "#c0768e",
-    "string": "#85d0b7",
+    "variable": {
+      "foreground": "#27c6d5",
+      "italic": false
+    },
+    "property": {
+      "foreground": "#27c6d5",
+      "italic": false
+    },
+    "annotationMember": {
+      "foreground": "#27c6d5",
+      "italic": false
+    },
+    "property.static:python": {
+      "foreground": "#27c6d5",
+      "italic": false
+    },
+    "constant": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "const": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "static": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "constParameter": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.static": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.constant": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "property.static": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "property.constant": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly:go": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly:python": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "property.readonly:python": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.global:c": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.global:cpp": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.fileScope:c": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.fileScope:cpp": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.globalScope:c": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "variable.readonly.globalScope:cpp": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "macro:c": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "macro:cpp": {
+      "foreground": "#e0af68",
+      "italic": false
+    },
+    "boolean": {
+      "foreground": "#c0768e",
+      "italic": false
+    },
+    "builtinConstant": {
+      "foreground": "#c0768e",
+      "italic": false
+    },
+    "variable.readonly.defaultLibrary:go": {
+      "foreground": "#c0768e",
+      "italic": false
+    },
+    "parameter": {
+      "foreground": "#e0687a",
+      "italic": true
+    },
+    "selfKeyword": {
+      "foreground": "#f7768e",
+      "italic": false
+    },
+    "selfParameter": {
+      "foreground": "#f7768e",
+      "italic": false
+    },
+    "clsParameter": {
+      "foreground": "#f7768e",
+      "italic": false
+    },
+    "type": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "class": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "struct": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "enum": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "interface": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "typeParameter": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "typeAlias": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "union": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "delegate": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "selfTypeKeyword": {
+      "foreground": "#89ddff",
+      "italic": true
+    },
+    "builtinType": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "type.defaultLibrary:go": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "type.defaultLibrary:c": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "type.defaultLibrary:cpp": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "class.builtin:python": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "namespace": {
+      "foreground": "#89ddff",
+      "italic": false
+    },
+    "enumMember": {
+      "foreground": "#ff9e64",
+      "italic": true
+    },
+    "function": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "method": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "*.constructor:java": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "*.constructorOrDestructor:cpp": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "macro": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "macroBang": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "keyword": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "modifier": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "number": {
+      "foreground": "#c0768e",
+      "italic": false
+    },
+    "string": {
+      "foreground": "#85d0b7",
+      "italic": false
+    },
+    "escapeSequence": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "stringEscapeCharacter": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "string.escapeCharacter": {
+      "foreground": "#bb9af7",
+      "italic": false
+    },
+    "formatSpecifier": {
+      "foreground": "#89ddff",
+      "italic": false
+    },
+    "string.format": {
+      "foreground": "#89ddff",
+      "italic": false
+    },
+    "lifetime": {
+      "foreground": "#7aa2f7",
+      "italic": true
+    },
+    "decorator": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "annotation": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "attribute": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "attributeBracket": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "builtinAttribute": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "toolAttribute": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "derive": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "deriveHelper": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "generic": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "namespace.attribute": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "function.decorator:python": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "class.decorator:python": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
+    "class.builtin.decorator:python": {
+      "foreground": "#b4befe",
+      "italic": true
+    },
     "comment": {
       "foreground": "#565f89",
-      "fontStyle": "italic"
+      "italic": true
     },
-    "enumMember:zig": "#ff9e64",
-    "variable.constant:zig": "#e0af68",
-    "property.readonly:zig": "#e0af68",
-    "variable.declaration.readonly:zig": "#e0af68",
-    "variable.readonly.declaration:zig": "#e0af68",
-    "variable.declaration.constant:zig": "#e0af68",
-    "variable.constant.declaration:zig": "#e0af68",
-    "property.constant:zig": "#e0af68",
-    "property.declaration.readonly:zig": "#e0af68",
-    "property.readonly.declaration:zig": "#e0af68",
-    "constant:zig": "#e0af68",
-    "constant.declaration:zig": "#e0af68",
-    "constant.readonly:zig": "#e0af68",
-    "variable.static:zig": "#e0af68",
-    "variable.declaration.static:zig": "#e0af68",
-    "variable.static.declaration:zig": "#e0af68",
-    "variable.readonly.static:zig": "#e0af68",
-    "variable.static.readonly:zig": "#e0af68",
-    "variable.static": "#e0af68",
-    "variable.declaration.static": "#e0af68",
-    "variable.static.declaration": "#e0af68",
-    "property.static:zig": "#e0af68",
-    "property.declaration.static:zig": "#e0af68",
-    "property.static": "#e0af68",
-    "type.defaultLibrary:rust": "#89ddff",
-    "struct.defaultLibrary:rust": "#89ddff",
-    "enum.defaultLibrary:rust": "#89ddff",
-    "interface.defaultLibrary:rust": "#89ddff",
-    "decorator:rust": "#b4befe",
-    "selfTypeKeyword:rust": "#89ddff",
-    "type.primitive:rust": "#bb9af7",
-    "type.builtin:rust": "#bb9af7",
-    "const": "#e0af68",
-    "const:rust": "#e0af68",
-    "const.declaration": "#e0af68",
-    "const.declaration:rust": "#e0af68",
-    "builtinType": "#bb9af7",
-    "builtinType:rust": "#bb9af7",
-    "derive": "#b4befe",
-    "derive:rust": "#b4befe",
-    "deriveHelper": "#b4befe",
-    "deriveHelper:rust": "#b4befe",
-    "generic.attribute": "#b4befe",
-    "generic.attribute:rust": "#b4befe",
-    "attribute:rust": "#b4befe",
-    "builtinAttribute:rust": "#b4befe",
-    "toolAttribute:rust": "#b4befe",
-    "namespace:rust": "#89ddff",
-    "namespace.attribute:rust": "#b4befe",
-    "generic:rust": "#b4befe",
-    "generic": "#b4befe"
+    "builtin:zig": {
+      "foreground": "#f7768e",
+      "italic": true
+    }
   },
   "colors": {
     "foreground": "#787c99",
@@ -2339,6 +2515,314 @@
       ],
       "settings": {
         "foreground": "#27c6d5"
+      }
+    },
+    {
+      "name": "Role: variable",
+      "scope": [
+        "variable.other.readwrite",
+        "variable.other.constant.js",
+        "variable.other.constant.ts",
+        "variable.other.constant.jsx",
+        "variable.other.constant.tsx",
+        "variable.other.constant.object",
+        "variable.other.constant.property",
+        "variable.other.constant.object.property",
+        "variable.object.property",
+        "variable.other.object",
+        "variable.other.property",
+        "variable.other.object.property",
+        "variable.other.member",
+        "variable.other.object.property.java",
+        "variable.other.property.java",
+        "entity.name.variable.local.cs",
+        "entity.name.variable.field.cs",
+        "entity.name.variable.property.cs",
+        "entity.name.function.call.initializer.cpp",
+        "meta.export variable.other.readwrite.js",
+        "meta.function.call.rust variable.other.rust",
+        "meta.indexed-name.python",
+        "meta.item-access.python",
+        "meta.item-access.arguments.python",
+        "meta.function-call.arguments.python",
+        "support.variable.magic.python"
+      ],
+      "settings": {
+        "foreground": "#27c6d5",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: constant",
+      "scope": [
+        "constant.other.caps",
+        "constant.other.caps.rust",
+        "constant.other.caps.go",
+        "constant.other.caps.python",
+        "constant.other.caps.c",
+        "constant.other.caps.cpp",
+        "variable.other.constant",
+        "variable.other.constant.go",
+        "variable.other.constant.c",
+        "variable.other.constant.cpp",
+        "entity.name.constant",
+        "entity.name.function.preprocessor"
+      ],
+      "settings": {
+        "foreground": "#e0af68",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: parameter",
+      "scope": [
+        "variable.parameter",
+        "entity.name.variable.parameter",
+        "meta.record.parameters.java"
+      ],
+      "settings": {
+        "foreground": "#e0687a",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: self",
+      "scope": [
+        "variable.language.this",
+        "variable.language.self",
+        "variable.language.self.rust",
+        "variable.language.special.self.python",
+        "variable.parameter.function.language.special.self.python",
+        "variable.parameter.function.language.special.cls.python"
+      ],
+      "settings": {
+        "foreground": "#f7768e",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: type",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "entity.name.struct",
+        "entity.name.enum",
+        "entity.name.trait",
+        "entity.other.inherited-class",
+        "support.class",
+        "support.type.exception.python",
+        "storage.type.java",
+        "storage.type.generic.java",
+        "storage.type.object.array.java",
+        "meta.function.python",
+        "meta.function.parameters.python",
+        "meta.function.python meta.indexed-name.python",
+        "meta.function.python meta.item-access.arguments.python"
+      ],
+      "settings": {
+        "foreground": "#89ddff",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: builtinType",
+      "scope": [
+        "support.type.primitive",
+        "support.type.builtin",
+        "support.type.builtin.ts",
+        "support.type.python",
+        "storage.type.primitive",
+        "storage.type.numeric",
+        "storage.type.built-in",
+        "storage.type.numeric.rust",
+        "storage.type.primitive.rust"
+      ],
+      "settings": {
+        "foreground": "#bb9af7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: namespace",
+      "scope": [
+        "entity.name.namespace",
+        "entity.name.module",
+        "entity.name.type.module",
+        "entity.name.type.namespace",
+        "entity.name.type.package.go",
+        "entity.name.import.go",
+        "entity.name.scope-resolution",
+        "storage.modifier.import.java",
+        "storage.modifier.package.java"
+      ],
+      "settings": {
+        "foreground": "#89ddff",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: enumMember",
+      "scope": [
+        "variable.other.enummember",
+        "constant.other.enum",
+        "constant.other.enum.java",
+        "entity.name.variable.enum-member",
+        "entity.name.type.option.rust",
+        "entity.name.type.result.rust"
+      ],
+      "settings": {
+        "foreground": "#ff9e64",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: function",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "variable.function",
+        "support.function.builtin",
+        "support.function.builtin.python",
+        "support.function.magic.python",
+        "meta.function-call.generic.python"
+      ],
+      "settings": {
+        "foreground": "#7aa2f7",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: macro",
+      "scope": [
+        "entity.name.function.macro",
+        "support.macro"
+      ],
+      "settings": {
+        "foreground": "#7aa2f7",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: number",
+      "scope": [
+        "constant.numeric"
+      ],
+      "settings": {
+        "foreground": "#c0768e",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: literal",
+      "scope": [
+        "constant.language",
+        "constant.language.bool",
+        "constant.language.boolean",
+        "constant.language.null.js",
+        "constant.language.null.ts",
+        "constant.language.undefined.js",
+        "constant.language.undefined.ts",
+        "constant.language.null.go",
+        "constant.language.python"
+      ],
+      "settings": {
+        "foreground": "#c0768e",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: string",
+      "scope": [
+        "string",
+        "punctuation.definition.string"
+      ],
+      "settings": {
+        "foreground": "#85d0b7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: escape",
+      "scope": [
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#bb9af7",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: formatSpecifier",
+      "scope": [
+        "constant.other.placeholder",
+        "string.quoted.double.rust constant.other.placeholder.rust",
+        "constant.character.format.placeholder",
+        "constant.character.format.placeholder.other.python",
+        "storage.type.format.python",
+        "meta.interpolation.rust"
+      ],
+      "settings": {
+        "foreground": "#89ddff",
+        "fontStyle": ""
+      }
+    },
+    {
+      "name": "Role: lifetime",
+      "scope": [
+        "entity.name.type.lifetime",
+        "punctuation.definition.lifetime",
+        "storage.modifier.lifetime.rust"
+      ],
+      "settings": {
+        "foreground": "#7aa2f7",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: attribute",
+      "scope": [
+        "meta.attribute.rust",
+        "punctuation.definition.attribute.rust",
+        "meta.attribute.rust entity.name.type.rust",
+        "meta.attribute.rust storage.type.numeric.rust",
+        "punctuation.decorator",
+        "punctuation.decorator.ts",
+        "meta.decorator entity.name.function",
+        "meta.decorator variable.other.readwrite",
+        "entity.name.function.decorator.python",
+        "punctuation.definition.decorator.python",
+        "support.token.decorator.python",
+        "meta.function.decorator.identifier.python",
+        "meta.function.decorator.python support.type.python",
+        "storage.type.annotation",
+        "punctuation.definition.annotation",
+        "support.other.attribute.cpp",
+        "entity.other.attribute"
+      ],
+      "settings": {
+        "foreground": "#b4befe",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: comment",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#565f89",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Role: zigBuiltin",
+      "scope": [
+        "support.function.builtin.zig"
+      ],
+      "settings": {
+        "foreground": "#f7768e",
+        "fontStyle": "italic"
       }
     }
   ]

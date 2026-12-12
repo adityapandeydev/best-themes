@@ -25,7 +25,9 @@ build/
 out/
 tmp/
 .cache/
-/themes/
+/themes/upstream/*
+/themes/modified/*
+/themes/custom/*
 scratch/
 *.backup.json
 target/
