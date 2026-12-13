@@ -1,7 +1,7 @@
+-- Regex highlighting for buffers that have no Tree-sitter parser.
 local M = {}
 
-local function get_syntax_cmds(p)
-  return {
+local syntax_cmds = {
     rust = [[
       syn keyword rustPubModifier pub
       syn keyword rustMutModifier mut
@@ -175,33 +175,31 @@ local function get_syntax_cmds(p)
       hi def link gleamSkyKeywords Statement
       hi def link gleamFuncCall Function
     ]],
-  }
-end
-
-local active_syntax = {}
+}
 
 function M.apply_for_buffer(buf)
-  if not vim.api.nvim_buf_is_valid(buf) then return end
-  local ft = vim.bo[buf].filetype
-  if not ft or ft == "" then return end
-
-  local vim_cmd = active_syntax[ft]
-  if vim_cmd then
+  if not vim.api.nvim_buf_is_valid(buf) or vim.treesitter.highlighter.active[buf] then
+    return
+  end
+  local cmds = syntax_cmds[vim.bo[buf].filetype]
+  if cmds then
     vim.api.nvim_buf_call(buf, function()
-      vim.cmd(vim_cmd)
+      vim.cmd(cmds)
     end)
   end
 end
 
-function M.setup(p)
-  active_syntax = get_syntax_cmds(p)
+function M.setup()
   local group = vim.api.nvim_create_augroup("BestThemesSyntax", { clear = true })
 
   vim.api.nvim_create_autocmd({ "FileType", "Syntax", "BufWinEnter" }, {
     group = group,
     pattern = "*",
     callback = function(args)
-      M.apply_for_buffer(args.buf)
+      -- Wait for Tree-sitter, which starts from the same events.
+      vim.schedule(function()
+        M.apply_for_buffer(args.buf)
+      end)
     end,
   })
 

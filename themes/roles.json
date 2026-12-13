@@ -19,6 +19,7 @@
     "self": { "italic": false, "use": "self, this" },
     "attribute": { "italic": true, "use": "Attributes, decorators, annotations" },
     "lifetime": { "italic": true, "use": "Rust lifetimes" },
+    "operator": { "italic": false, "use": "Operators and arrows" },
     "comment": { "italic": true, "use": "Comments and doc comments" },
     "zigBuiltin": { "italic": true, "use": "Zig only: @import, @as and other builtins" }
   },
@@ -42,6 +43,7 @@
       "self": "#f7768e",
       "attribute": "#b4befe",
       "lifetime": "#7aa2f7",
+      "operator": "#89ddff",
       "comment": "#565f89",
       "zigBuiltin": "#f7768e"
     },
@@ -64,6 +66,7 @@
       "self": "#f38ba8",
       "attribute": "#89dceb",
       "lifetime": "#89b4fa",
+      "operator": "#94e2d5",
       "comment": "#9399b2",
       "zigBuiltin": "#f38ba8"
     }

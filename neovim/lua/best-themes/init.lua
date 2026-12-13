@@ -1,33 +1,19 @@
 local M = {}
 
 local highlights = require("best-themes.highlights")
+local semantic = require("best-themes.semantic")
 local syntax_support = require("best-themes.syntax_support")
 
+-- Colorscheme name -> palette. The short and "enhanced" names are older aliases.
 local themes = {
-  ["tokyo-night-tailored"] = function()
-    return require("best-themes.palettes.tokyo-night-tailored")
-  end,
-  ["best-tokyo-night-tailored"] = function()
-    return require("best-themes.palettes.tokyo-night-tailored")
-  end,
-  ["tokyo-night-enhanced"] = function()
-    return require("best-themes.palettes.tokyo-night-tailored")
-  end,
-  ["best-tokyo-night-enhanced"] = function()
-    return require("best-themes.palettes.tokyo-night-tailored")
-  end,
-  ["catppuccin-mocha-tailored"] = function()
-    return require("best-themes.palettes.catppuccin-mocha-tailored")
-  end,
-  ["best-catppuccin-mocha-tailored"] = function()
-    return require("best-themes.palettes.catppuccin-mocha-tailored")
-  end,
-  ["catppuccin-mocha"] = function()
-    return require("best-themes.palettes.catppuccin-mocha-tailored")
-  end,
-  ["best-catppuccin-mocha"] = function()
-    return require("best-themes.palettes.catppuccin-mocha-tailored")
-  end,
+  ["tokyo-night-tailored"] = "tokyo-night-tailored",
+  ["best-tokyo-night-tailored"] = "tokyo-night-tailored",
+  ["tokyo-night-enhanced"] = "tokyo-night-tailored",
+  ["best-tokyo-night-enhanced"] = "tokyo-night-tailored",
+  ["catppuccin-mocha-tailored"] = "catppuccin-mocha-tailored",
+  ["best-catppuccin-mocha-tailored"] = "catppuccin-mocha-tailored",
+  ["catppuccin-mocha"] = "catppuccin-mocha-tailored",
+  ["best-catppuccin-mocha"] = "catppuccin-mocha-tailored",
 }
 
 local function ensure_after_in_rtp()
@@ -46,16 +32,16 @@ local function ensure_after_in_rtp()
 end
 
 function M.load(theme_name)
-  local get_palette = themes[theme_name]
-  if not get_palette then
+  local palette_name = themes[theme_name]
+  if not palette_name then
     vim.notify("Best Themes: Unknown theme '" .. tostring(theme_name) .. "'", vim.log.levels.ERROR)
     return
   end
 
   ensure_after_in_rtp()
-  local palette = get_palette()
-  highlights.apply(palette)
-  syntax_support.setup(palette)
+  highlights.apply(require("best-themes.palettes." .. palette_name))
+  semantic.setup(theme_name)
+  syntax_support.setup()
 end
 
 function M.setup(opts)

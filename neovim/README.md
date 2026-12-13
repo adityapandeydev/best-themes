@@ -6,22 +6,42 @@ All bundled themes are accessible via standard `:colorscheme <name>` commands fr
 
 ---
 
+## 🎨 Colorschemes
+
+- `:colorscheme best-tokyo-night-tailored`
+- `:colorscheme best-catppuccin-mocha-tailored`
+
+Both follow the same roles as the VS Code themes: a function, parameter or type has the same colour in every language.
+
+---
+
 ## 📁 Directory Structure
 
 ```text
 neovim/
 ├── colors/                    # Colorscheme entry points
-│   ├── best-dark.lua          # :colorscheme best-dark
-│   └── best-light.lua         # :colorscheme best-light
-├── lua/
-│   └── best-themes/           # Shared modules, palettes, and highlight builders
-│       ├── init.lua
-│       ├── palette.lua
-│       └── highlights.lua
-├── plugin/                    # Optional runtime startup commands
-├── LICENSE                    # Plugin license
-└── README.md                  # Neovim plugin documentation
+├── after/
+│   ├── queries/               # Extra Tree-sitter captures (enum members, attributes, ...)
+│   └── syntax/                # Regex fallback for buffers without a parser
+└── lua/best-themes/
+    ├── init.lua               # Loads a colorscheme
+    ├── highlights.lua         # Defines the highlight groups
+    ├── semantic.lua           # Colours LSP tokens with VS Code's rules
+    ├── syntax_support.lua     # Regex fallback for buffers without a parser
+    ├── rules.lua              # Generated
+    └── palettes/              # Generated
 ```
+
+`rules.lua` and `palettes/` are generated from `themes/`. To change a colour, edit `themes/roles.json` and run `node scripts/build-themes.mjs`.
+
+---
+
+## 🧠 Language servers
+
+The colours are most accurate with Tree-sitter and a language server that sends semantic tokens. Two common servers need attention:
+
+- **Go:** `gopls` sends none by default. Set `gopls = { settings = { gopls = { semanticTokens = true } } }`.
+- **Python:** `pyright` does not support them. Use `basedpyright` instead.
 
 ---
 
@@ -37,7 +57,7 @@ Because the Neovim plugin resides in the `neovim/` subdirectory within the `best
   lazy = false,
   priority = 1000,
   config = function()
-    vim.cmd.colorscheme("best-dark")
+    vim.cmd.colorscheme("best-tokyo-night-tailored")
   end,
 }
 ```
@@ -55,32 +75,7 @@ When installing directly from GitHub, configure `lazy.nvim` using the `submodule
     vim.opt.rtp:prepend(plugin.dir .. "/neovim")
   end,
   config = function()
-    vim.cmd.colorscheme("best-dark")
+    vim.cmd.colorscheme("best-tokyo-night-tailored")
   end,
 }
 ```
-
----
-
-## 🎨 Theme Implementation Standard
-
-Each colorscheme entry file under `neovim/colors/<theme-name>.lua` implements the canonical Neovim setup sequence:
-
-```lua
-vim.cmd("hi clear")
-
-if vim.fn.exists("syntax_on") == 1 then
-  vim.cmd("syntax reset")
-end
-
-vim.g.colors_name = "<theme-name>"
-
--- Apply highlights via modern Neovim API:
-require("best-themes").load("<theme-name>")
-```
-
-### Modern Highlights API
-All highlight groups are defined using `vim.api.nvim_set_hl(0, group, opts)` covering:
-- Standard editor highlights (`Normal`, `NormalFloat`, `CursorLine`, `Visual`, `Pmenu`, etc.)
-- Tree-sitter captures (`@keyword`, `@function`, `@string`, `@type`, `@variable`, etc.)
-- LSP semantic tokens and diagnostics (`DiagnosticError`, `DiagnosticWarn`, `@lsp.type.*`, etc.)

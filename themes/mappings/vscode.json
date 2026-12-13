@@ -1,49 +1,4 @@
 {
-  "semantic": {
-    "variable": [
-      "variable", "property", "annotationMember", "property.static:python"
-    ],
-    "constant": [
-      "constant", "const", "static", "constParameter",
-      "variable.static", "variable.constant", "property.static", "property.constant",
-      "variable.readonly:go", "variable.readonly:python", "property.readonly:python",
-      "variable.readonly.global:c", "variable.readonly.global:cpp",
-      "variable.readonly.fileScope:c", "variable.readonly.fileScope:cpp",
-      "variable.readonly.globalScope:c", "variable.readonly.globalScope:cpp",
-      "macro:c", "macro:cpp"
-    ],
-    "literal": [
-      "boolean", "builtinConstant", "variable.readonly.defaultLibrary:go"
-    ],
-    "parameter": ["parameter"],
-    "self": ["selfKeyword", "selfParameter", "clsParameter"],
-    "type": [
-      "type", "class", "struct", "enum", "interface", "typeParameter",
-      "typeAlias", "union", "delegate", "selfTypeKeyword"
-    ],
-    "builtinType": [
-      "builtinType",
-      "type.defaultLibrary:go", "type.defaultLibrary:c", "type.defaultLibrary:cpp",
-      "class.builtin:python"
-    ],
-    "namespace": ["namespace"],
-    "enumMember": ["enumMember"],
-    "function": ["function", "method", "*.constructor:java", "*.constructorOrDestructor:cpp"],
-    "macro": ["macro", "macroBang"],
-    "keyword": ["keyword", "modifier"],
-    "number": ["number"],
-    "string": ["string"],
-    "escape": ["escapeSequence", "stringEscapeCharacter", "string.escapeCharacter"],
-    "formatSpecifier": ["formatSpecifier", "string.format"],
-    "lifetime": ["lifetime"],
-    "attribute": [
-      "decorator", "annotation", "attribute", "attributeBracket", "builtinAttribute", "toolAttribute",
-      "derive", "deriveHelper", "generic", "namespace.attribute",
-      "function.decorator:python", "class.decorator:python", "class.builtin.decorator:python"
-    ],
-    "comment": ["comment"],
-    "zigBuiltin": ["builtin:zig"]
-  },
   "textmate": {
     "variable": [
       "variable.other.readwrite",
@@ -126,6 +81,7 @@
       "storage.type.annotation", "punctuation.definition.annotation",
       "support.other.attribute.cpp", "entity.other.attribute"
     ],
+    "operator": ["storage.type.function.arrow"],
     "comment": ["comment", "punctuation.definition.comment"],
     "zigBuiltin": ["support.function.builtin.zig"]
   }

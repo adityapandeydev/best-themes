@@ -3064,6 +3064,16 @@
       }
     },
     {
+      "name": "Role: operator",
+      "scope": [
+        "storage.type.function.arrow"
+      ],
+      "settings": {
+        "foreground": "#94e2d5",
+        "fontStyle": ""
+      }
+    },
+    {
       "name": "Role: comment",
       "scope": [
         "comment",
