@@ -16,7 +16,12 @@ This directory serves as the conceptual source of truth for all themes in **Best
 
 `roles.json` holds the syntax colours. Each role (function, variable, parameter, type, ...) has one colour per theme, used for every language. The reference is Rust in VS Code with the language server running.
 
-`mappings/vscode.json` says which VS Code scopes and semantic tokens belong to each role.
+The files in `mappings/` say what belongs to each role:
+
+- `semantic.json` — language server tokens, shared by all editors
+- `vscode.json` — VS Code TextMate scopes
+- `neovim.json` — Neovim Tree-sitter captures and interface colours
+- `zed.json` — Zed syntax styles, interface colours and extra language server rules
 
 To change a colour, edit `roles.json` and run:
 
@@ -24,4 +29,4 @@ To change a colour, edit `roles.json` and run:
 node scripts/build-themes.mjs
 ```
 
-This updates the files in `vscode/themes/`. Don't edit their `semanticTokenColors` or the rules named `Role: ...` by hand, because the next build replaces them. Add `--check` to only test whether the theme files are up to date.
+This updates the themes of all three editors. In `neovim/` and `zed/` the generated files are written completely. In `vscode/themes/`, don't edit the `semanticTokenColors` or the rules named `Role: ...` by hand, because the next build replaces them. Add `--check` to only test whether the theme files are up to date.

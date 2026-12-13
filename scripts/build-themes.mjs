@@ -15,11 +15,22 @@ const { roles, themes } = readJson('themes/roles.json');
 const semantic = readJson('themes/mappings/semantic.json');
 const vscodeMap = readJson('themes/mappings/vscode.json');
 const neovimMap = readJson('themes/mappings/neovim.json');
+const zedMap = readJson('themes/mappings/zed.json');
 
 function assertKnownRoles(names, where) {
   for (const name of names) {
     if (!roles[name]) throw new Error(`Unknown role "${name}" in ${where}`);
   }
+}
+
+function parseSelectors(rules) {
+  return Object.entries(rules).flatMap(([role, selectors]) =>
+    selectors.map((selector) => {
+      const [token, language] = selector.split(':');
+      const [type, ...modifiers] = token.split('.');
+      return { role, type, modifiers, ...(language && { language }) };
+    }),
+  );
 }
 
 // ---------------------------------------------------------------- VS Code
@@ -81,13 +92,18 @@ function findScope(theme, selector) {
   return settings;
 }
 
+function uiColor(theme, ids, name) {
+  const candidates = [ids].flat();
+  const id = candidates.find((candidate) => theme.colors[candidate]);
+  if (!id) throw new Error(`No VS Code colour for "${name}" in ${theme.name}`);
+  return theme.colors[id].toLowerCase();
+}
+
 function buildNeovimPalette(themeName, theme, colors) {
   const background = theme.colors['editor.background'];
   const ui = {};
   for (const [name, ids] of Object.entries(neovimMap.ui)) {
-    const id = ids.find((candidate) => theme.colors[candidate]);
-    if (!id) throw new Error(`No VS Code colour for "${name}" in ${theme.name}`);
-    ui[name] = opaque(theme.colors[id], background);
+    ui[name] = opaque(uiColor(theme, ids, name), background);
   }
   // Colours that cannot come from VS Code: its selection is too faint once opaque,
   // and it colours brackets by nesting depth.
@@ -113,16 +129,96 @@ function buildNeovimRules() {
     }
   }
 
-  const rules = Object.entries(semantic.rules).flatMap(([role, selectors]) =>
-    selectors.map((selector) => {
-      const [token, language] = selector.split(':');
-      const [type, ...modifiers] = token.split('.');
-      return { role, type, modifiers, ...(language && { language }) };
-    }),
-  );
+  const rules = parseSelectors(semantic.rules);
 
   const italic = Object.fromEntries(Object.entries(roles).map(([name, role]) => [name, role.italic]));
   return `${LUA_HEADER}return ${toLua({ italic, groups, semantic: rules, super_types: semantic.superTypes })}\n`;
+}
+
+// -------------------------------------------------------------------- Zed
+
+// Style names only these themes define, so the LSP rules leave other themes alone.
+const zedStyle = (role) => `best_themes.${role}`;
+
+function buildZedTheme(themeName, theme, colors) {
+  const style = {};
+  for (const name of zedMap.transparent) style[name] = '#00000000';
+  for (const [name, ids] of Object.entries(zedMap.ui)) {
+    const [id, alpha = ''] = typeof ids === 'string' ? ids.split('/') : [ids];
+    style[name] = uiColor(theme, id, name) + alpha;
+  }
+  for (const [name, ids] of Object.entries(zedMap.status)) {
+    const color = uiColor(theme, ids, name);
+    Object.assign(style, { [name]: color, [`${name}.background`]: `${color}1a`, [`${name}.border`]: `${color}40` });
+  }
+  const fixed = zedMap.fixed[themeName];
+  Object.assign(style, fixed.ui);
+
+  style.accents = zedMap.accents.map((id) => uiColor(theme, id, id));
+  const cursor = uiColor(theme, zedMap.cursor, 'cursor');
+  style.players = [{ cursor, background: cursor, selection: uiColor(theme, zedMap.selection, 'selection') }];
+
+  const syntax = { 'punctuation.bracket': { color: fixed.bracket } };
+  const roleStyle = (role) => ({ color: colors[role], font_style: roles[role].italic ? 'italic' : 'normal' });
+  for (const role of Object.keys(roles)) syntax[zedStyle(role)] = roleStyle(role);
+  for (const [role, names] of Object.entries(zedMap.syntax)) {
+    for (const name of names) syntax[name] = roleStyle(role);
+  }
+  for (const [selector, names] of Object.entries(zedMap.scopes)) {
+    const { foreground, fontStyle = '' } = findScope(theme, selector);
+    const entry = { color: foreground.toLowerCase(), font_style: fontStyle.includes('italic') ? 'italic' : 'normal' };
+    if (fontStyle.includes('bold')) entry.font_weight = 700;
+    for (const name of names) syntax[name] = entry;
+  }
+  style.syntax = Object.fromEntries(Object.entries(syntax).sort(([a], [b]) => (a < b ? -1 : 1)));
+
+  return { name: theme.name, appearance: 'dark', style };
+}
+
+// Zed takes the first rule that matches, so the most specific rules go first. It also
+// cannot limit a rule to one language: zed.json replaces the language rules with ones that
+// use modifiers only that language server sends. "zedOwnRules" are left to Zed, which
+// already treats read-only variables differently per language.
+function buildZedSettings() {
+  const shared = parseSelectors(semantic.rules).filter(
+    ({ type, modifiers, language }) => !language && !(modifiers.length === 0 && zedMap.zedOwnRules.includes(type)),
+  );
+  const rules = [...parseSelectors(zedMap.lsp), ...shared];
+  const known = new Set(rules.map((rule) => rule.type));
+  for (const [type, superType] of Object.entries(semantic.superTypes)) {
+    const parent = rules.find((rule) => rule.type === superType && rule.modifiers.length === 0);
+    if (parent && !known.has(type)) rules.push({ ...parent, type });
+  }
+  rules.sort((a, b) => b.modifiers.length - a.modifiers.length);
+
+  const lines = rules.map(({ role, type, modifiers }) =>
+    JSON.stringify({
+      ...(type !== '*' && { token_type: type }),
+      ...(modifiers.length && { token_modifiers: modifiers }),
+      style: [zedStyle(role)],
+    }),
+  );
+  return `// Generated by scripts/build-themes.mjs. Copy these settings into your Zed settings.json.
+{
+  "semantic_tokens": "combined",
+  "colorize_brackets": true,
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      ${lines.join(',\n      ')}
+    ]
+  }
+}
+`;
+}
+
+// Puts the settings between the markers, so the README never shows an old copy.
+function updateZedReadme(readme, settings) {
+  const [start, end] = ['<!-- settings:start -->', '<!-- settings:end -->'];
+  const from = readme.indexOf(start);
+  const to = readme.indexOf(end);
+  if (from < 0 || to < from) throw new Error('zed/README.md has no settings markers');
+  const json = settings.slice(settings.indexOf('\n') + 1);
+  return `${readme.slice(0, from + start.length)}\n\`\`\`json\n${json}\`\`\`\n${readme.slice(to)}`;
 }
 
 // ------------------------------------------------------------------ Write
@@ -149,6 +245,10 @@ assertKnownRoles(Object.keys(semantic.rules), 'semantic.json');
 assertKnownRoles(Object.keys(vscodeMap.textmate), 'vscode.json');
 assertKnownRoles(Object.keys(neovimMap.captures), 'neovim.json (captures)');
 assertKnownRoles(Object.keys(neovimMap.vim), 'neovim.json (vim)');
+assertKnownRoles(Object.keys(zedMap.syntax), 'zed.json (syntax)');
+assertKnownRoles(Object.keys(zedMap.lsp), 'zed.json (lsp)');
+
+const zedThemes = [];
 
 for (const [name, colors] of Object.entries(themes)) {
   assertKnownRoles(Object.keys(colors), `roles.json (${name})`);
@@ -160,7 +260,14 @@ for (const [name, colors] of Object.entries(themes)) {
   const vscodeTheme = buildVscode(readJson(path), colors);
   emit(path, JSON.stringify(vscodeTheme, null, 2));
   emit(`neovim/lua/best-themes/palettes/${name}.lua`, buildNeovimPalette(name, vscodeTheme, colors));
+  zedThemes.push(buildZedTheme(name, vscodeTheme, colors));
 }
 emit('neovim/lua/best-themes/rules.lua', buildNeovimRules());
+
+const zedPath = 'zed/themes/best-themes.json';
+emit(zedPath, `${JSON.stringify({ ...readJson(zedPath), themes: zedThemes }, null, 2)}\n`);
+const zedSettings = buildZedSettings();
+emit('zed/settings-snippet.jsonc', zedSettings);
+emit('zed/README.md', updateZedReadme(readText('zed/README.md').replaceAll('\r\n', '\n'), zedSettings));
 
 if (stale) process.exit(1);

@@ -36,7 +36,12 @@ The repository separates canonical theme definitions from editor-specific distri
 
 ```text
 best-themes/
+├── scripts/
+│   └── build-themes.mjs        # Generates the themes of all three editors
+│
 ├── themes/                     # Canonical theme source of truth
+│   ├── roles.json              # One colour per role and theme
+│   ├── mappings/               # What belongs to each role, per editor
 │   ├── upstream/               # Preserved reference themes
 │   ├── modified/               # Modified & enhanced theme definitions
 │   └── custom/                 # Original bespoke theme designs
@@ -50,6 +55,7 @@ best-themes/
 ├── zed/                        # Zed theme extension package
 │   ├── themes/
 │   │   └── best-themes.json    # Multi-theme JSON definition
+│   ├── settings-snippet.jsonc  # Recommended Zed settings
 │   ├── extension.toml          # Zed extension manifest
 │   ├── LICENSE
 │   └── README.md
@@ -76,17 +82,24 @@ best-themes/
 
 Achieving visual parity requires understanding how each editor processes syntax:
 
-### 1. VS Code (Production Ready)
-- **Engine:** Oniguruma TextMate regex grammars combined with Language Server Protocol (LSP) Semantic Highlighting.
-- **Parity Status:** Full 1-to-1 semantic parity. TextMate rules handle instantaneous static token coloring, while granular semantic tokens (`variable.readonly`, `enumMember`, `modifier`, etc.) refine highlights dynamically when language servers index the workspace.
+All three editors get their colours from `themes/roles.json`, where each role (function, variable, parameter, type, ...) has one colour per theme. The reference is Rust in VS Code with the language server running.
 
-### 2. Zed (Architectural Constraints)
-- **Engine:** Tree-sitter query captures mapped through Zed's internal `syntax` style schema.
-- **Parity Status:** Adapted for maximum harmony within Zed's constraints. Zed's theme schema maps broader syntax buckets (e.g. `keyword`, `type`, `function`, `property`) and does not currently support arbitrary TextMate regex scopes or fine-grained runtime semantic modifiers (such as differentiating `final` constants from mutable bindings without query overrides). While exact 1-to-1 parity with VS Code is prevented by these architectural differences, I have tuned the Zed themes to achieve the closest possible aesthetic and structural alignment.
+### 1. VS Code
+- **Engine:** TextMate grammars, refined by semantic tokens from the language server.
+- **Setup:** None for most languages. For Go, add `"gopls": { "ui.semanticTokens": true }` to your settings, because the Go extension may have it off.
 
-### 3. Neovim (In Progress)
-- **Engine:** Native Tree-sitter captures (`@keyword`, `@type`, `@function`, etc.) and LSP semantic token highlights (`@lsp.type.*`).
-- **Parity Status:** Under active development. While baseline highlights and palette structures have been defined, full cross-language visual verification is still in progress.
+### 2. Zed
+- **Engine:** Tree-sitter captures, refined by semantic tokens from the language server.
+- **Setup:** Zed keeps language server colours off by default and a theme cannot turn them on. Add these to your `settings.json`:
+  ```json
+  "semantic_tokens": "combined",
+  "colorize_brackets": true
+  ```
+  For the closest match, also copy the colour rules from the [Zed README](zed/README.md#-recommended-settings). It lists the few differences that remain as well.
+
+### 3. Neovim
+- **Engine:** Tree-sitter captures, refined by semantic tokens from the language server.
+- **Setup:** Go and Python need a small language server change, described in the [Neovim README](neovim/README.md#-language-servers).
 
 ---
 
