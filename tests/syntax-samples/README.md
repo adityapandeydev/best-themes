@@ -1,19 +1,21 @@
-# Syntax Test Corpus
+# Syntax Samples
 
-This directory is intended to contain lightweight, representative code samples across various programming languages.
+Code samples for checking that the themes look the same in every editor. Open the same file in VS Code, Zed, and Neovim and compare the colors of keywords, functions, types, parameters, constants, and strings.
 
-When evaluating themes for cross-editor semantic consistency, open these files simultaneously in VS Code, Zed, and Neovim to visually check that semantic constructs (keywords, modifiers, strings, functions, types, constants, etc.) match as closely as possible.
+| File | Language |
+|---|---|
+| `c.c` | C |
+| `cpp.cpp` | C++ |
+| `csharp.cs` | C# |
+| `gleam.gleam` | Gleam |
+| `go.go` | Go |
+| `java.java` | Java |
+| `javascript.js` | JavaScript |
+| `jsx.jsx` | JavaScript with JSX |
+| `python.py` | Python |
+| `rust.rs` | Rust |
+| `tsx.tsx` | TypeScript with JSX |
+| `typescript.ts` | TypeScript |
+| `zig.zig` | Zig |
 
-Supported target languages will include:
-- `rust.rs`
-- `typescript.ts`
-- `javascript.js`
-- `python.py`
-- `go.go`
-- `java.java`
-- `cpp.cpp`
-- `html.html`
-- `css.css`
-- `json.json`
-- `toml.toml`
-- `lua.lua`
+Start a language server where possible, because several colors depend on semantic tokens.

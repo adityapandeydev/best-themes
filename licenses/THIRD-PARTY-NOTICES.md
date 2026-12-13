@@ -26,8 +26,8 @@ Before incorporating any third-party theme into `themes/upstream/` or creating a
 - **License:** MIT License
 - **Category:** Modified / Normalized
 - **Modifications:**
-  - Syntax colours reassigned by role, so a function, parameter or type looks the same in every language (`themes/roles.json`).
-  - Ported to Zed and Neovim with the same colours.
+  - Syntax colors reassigned by role, so a function, parameter or type looks the same in every language (`themes/roles.json`).
+  - Ported to Zed and Neovim with the same colors.
 - **License Text:**
   ```text
   MIT License
@@ -66,8 +66,8 @@ Before incorporating any third-party theme into `themes/upstream/` or creating a
 - **License:** MIT License
 - **Category:** Modified / Normalized
 - **Modifications:**
-  - Syntax colours reassigned by role, so a function, parameter or type looks the same in every language (`themes/roles.json`).
-  - Ported to Zed and Neovim with the same colours.
+  - Syntax colors reassigned by role, so a function, parameter or type looks the same in every language (`themes/roles.json`).
+  - Ported to Zed and Neovim with the same colors.
 - **License Text:**
   ```text
   MIT License

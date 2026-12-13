@@ -1,35 +1,37 @@
 # Best Themes for VS Code
 
-A curated collection of visually refined themes for VS Code, tailored for everyday programming comfort.
+Two dark themes that use the same syntax colors in every language:
 
----
+- **Best Theme - Tokyo Night Tailored**
+- **Best Theme - Catppuccin Mocha Tailored**
 
-## 🌟 Included Themes
+Each kind of token, such as a function, parameter, type, or constant, has one color per theme. The colors are tuned and tested for Rust, Go, TypeScript, JavaScript, JSX/TSX, Python, Java, C, C++, C#, Zig, and Gleam.
 
-### 1. `Best Theme - Tokyo Night Tailored`
-This theme is based on **Tokyo Night Dark Enhanced**, tailored with personal adjustments to syntax highlighting, modifiers, and semantic tokens that feel the best to me.
+## Usage
 
-* **Credit / Upstream**: Based on [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) / Tokyo Night Dark Enhanced by [enkia](https://github.com/enkia).
-
-### 2. `Best Theme - Catppuccin Mocha Tailored`
-This theme is based on **Catppuccin Mocha**, tailored with personal adjustments to syntax highlighting, modifiers, and semantic tokens that feel the best to me.
-
-* **Credit / Upstream**: Based on the original [Catppuccin](https://github.com/catppuccin/catppuccin) and [catppuccin/vscode](https://github.com/catppuccin/vscode) by the Catppuccin team.
-
----
-
-## 🚀 Installation & Usage
-
-1. Install **Best Themes** from the VS Code Marketplace.
+1. Install **Best Themes** from the Extensions view.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
-3. Select `Preferences: Color Theme` (or press `Ctrl+K Ctrl+T`).
-4. Choose:
-   - **Best Theme - Tokyo Night Tailored**
-   - **Best Theme - Catppuccin Mocha Tailored**
+3. Run `Preferences: Color Theme` and select one of the themes.
 
----
+## Go
 
-## 📄 License & Attribution
+The Go extension may have semantic highlighting turned off. To enable it, add this to your `settings.json`:
 
-Licensed under the [MIT License](LICENSE).  
-Original themes and color palettes retain their respective copyrights and licenses of their upstream authors.
+```json
+"gopls": { "ui.semanticTokens": true }
+```
+
+## Other Editors
+
+Matching versions for Zed and Neovim are available in the [Best Themes repository](https://github.com/adityapandeydev/best-themes).
+
+## Credits
+
+Both themes are modified versions of existing work, used under the MIT License:
+
+- **Tokyo Night Tailored** is based on [Tokyo Night Dark Enhanced](https://github.com/Venage5603/Tokyo-Night-Dark-Enhanced) by Venage5603, which builds on [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) by Enkia.
+- **Catppuccin Mocha Tailored** is based on [Catppuccin for VS Code](https://github.com/catppuccin/vscode) by the [Catppuccin](https://github.com/catppuccin/catppuccin) team.
+
+## License
+
+Released under the [MIT License](https://github.com/adityapandeydev/best-themes/blob/main/vscode/LICENSE). Upstream copyright notices are listed in [THIRD-PARTY-NOTICES.md](https://github.com/adityapandeydev/best-themes/blob/main/vscode/THIRD-PARTY-NOTICES.md).

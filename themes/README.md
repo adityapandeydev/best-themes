@@ -1,32 +1,44 @@
-# Canonical Themes Layer
+# Theme Sources
 
-This directory serves as the conceptual source of truth for all themes in **Best Themes**.
+This directory defines the syntax colors of Best Themes. The VS Code, Zed, and Neovim themes are generated from it.
 
----
+## Roles
 
-## 📁 Organization
+`roles.json` assigns one color per theme to each role, such as function, variable, parameter, or type. Every language uses the same roles. The reference is Rust in VS Code with the language server running.
 
-- `upstream/` — Community themes preserved in their authentic, unmodified form with full upstream licensing and attribution.
-- `modified/` — Community themes adapted with intentional modifications or normalized for cross-editor visual parity.
-- `custom/` — Original custom themes built from scratch using our canonical semantic token design system.
+## Mappings
 
----
+The files in `mappings/` describe what belongs to each role:
 
-## 🎯 Roles
+| File | Contents |
+|---|---|
+| `semantic.json` | Language server tokens, shared by all editors |
+| `vscode.json` | VS Code TextMate scopes |
+| `neovim.json` | Neovim Tree-sitter captures and interface colors |
+| `zed.json` | Zed syntax styles, interface colors, and additional language server rules |
 
-`roles.json` holds the syntax colours. Each role (function, variable, parameter, type, ...) has one colour per theme, used for every language. The reference is Rust in VS Code with the language server running.
+Interface colors for Zed and Neovim are taken from the VS Code themes.
 
-The files in `mappings/` say what belongs to each role:
+## Changing a Color
 
-- `semantic.json` — language server tokens, shared by all editors
-- `vscode.json` — VS Code TextMate scopes
-- `neovim.json` — Neovim Tree-sitter captures and interface colours
-- `zed.json` — Zed syntax styles, interface colours and extra language server rules
-
-To change a colour, edit `roles.json` and run:
+Edit `roles.json`, then run from the repository root:
 
 ```sh
 node scripts/build-themes.mjs
 ```
 
-This updates the themes of all three editors. In `neovim/` and `zed/` the generated files are written completely. In `vscode/themes/`, don't edit the `semanticTokenColors` or the rules named `Role: ...` by hand, because the next build replaces them. Add `--check` to only test whether the theme files are up to date.
+Add `--check` to verify that the generated files are up to date without changing them.
+
+Do not edit generated content by hand, because the next build replaces it:
+
+- `zed/themes/best-themes.json`, `zed/settings-snippet.jsonc`, and the settings in `zed/README.md`
+- `neovim/lua/best-themes/rules.lua` and `neovim/lua/best-themes/palettes/`
+- `semanticTokenColors` and the rules named `Role: ...` in `vscode/themes/`
+
+## Other Directories
+
+- `upstream/`: unmodified community themes
+- `modified/`: adapted community themes
+- `custom/`: original themes
+
+Their contents are not part of the repository.

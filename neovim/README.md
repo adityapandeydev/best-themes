@@ -1,55 +1,35 @@
-# Best Themes — Neovim Plugin
+# Best Themes for Neovim
 
-This directory contains the standard Neovim colorscheme plugin for **Best Themes**.
+Two dark colorschemes that use the same syntax colors in every language:
 
-All bundled themes are accessible via standard `:colorscheme <name>` commands from a single plugin installation.
+| Theme | Command |
+|---|---|
+| Tokyo Night Tailored | `:colorscheme best-tokyo-night-tailored` |
+| Catppuccin Mocha Tailored | `:colorscheme best-catppuccin-mocha-tailored` |
 
----
+Each kind of token, such as a function, parameter, type, or constant, has one color per theme. The colors match the VS Code and Zed versions.
 
-## 🎨 Colorschemes
+## Installation
 
-- `:colorscheme best-tokyo-night-tailored`
-- `:colorscheme best-catppuccin-mocha-tailored`
+The plugin is in the `neovim/` subdirectory of the repository, so it has to be added to the runtime path. With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
-Both follow the same roles as the VS Code themes: a function, parameter or type has the same colour in every language.
-
----
-
-## 📁 Directory Structure
-
-```text
-neovim/
-├── colors/                    # Colorscheme entry points
-├── after/
-│   ├── queries/               # Extra Tree-sitter captures (enum members, attributes, ...)
-│   └── syntax/                # Regex fallback for buffers without a parser
-└── lua/best-themes/
-    ├── init.lua               # Loads a colorscheme
-    ├── highlights.lua         # Defines the highlight groups
-    ├── semantic.lua           # Colours LSP tokens with VS Code's rules
-    ├── syntax_support.lua     # Regex fallback for buffers without a parser
-    ├── rules.lua              # Generated
-    └── palettes/              # Generated
+```lua
+{
+  "adityapandeydev/best-themes",
+  name = "best-themes",
+  lazy = false,
+  priority = 1000,
+  init = function(plugin)
+    vim.opt.rtp:prepend(plugin.dir .. "/neovim")
+  end,
+  config = function()
+    vim.cmd.colorscheme("best-tokyo-night-tailored")
+  end,
+}
 ```
 
-`rules.lua` and `palettes/` are generated from `themes/`. To change a colour, edit `themes/roles.json` and run `node scripts/build-themes.mjs`.
+To use a local clone instead:
 
----
-
-## 🧠 Language servers
-
-The colours are most accurate with Tree-sitter and a language server that sends semantic tokens. Two common servers need attention:
-
-- **Go:** `gopls` sends none by default. Set `gopls = { settings = { gopls = { semanticTokens = true } } }`.
-- **Python:** `pyright` does not support them. Use `basedpyright` instead.
-
----
-
-## 📦 Installation with `lazy.nvim`
-
-Because the Neovim plugin resides in the `neovim/` subdirectory within the `best-themes` repository, configure your `lazy.nvim` spec as follows:
-
-### Option A: Local Development / Clone Path
 ```lua
 {
   dir = "/path/to/best-themes/neovim",
@@ -62,20 +42,42 @@ Because the Neovim plugin resides in the `neovim/` subdirectory within the `best
 }
 ```
 
-### Option B: Remote GitHub Repository with Subdirectory
-When installing directly from GitHub, configure `lazy.nvim` using the `submodule` or packpath pattern:
-```lua
-{
-  "adityapandeydev/best-themes",
-  name = "best-themes",
-  lazy = false,
-  priority = 1000,
-  init = function(plugin)
-    -- Add the neovim subdirectory to the Neovim runtimepath
-    vim.opt.rtp:prepend(plugin.dir .. "/neovim")
-  end,
-  config = function()
-    vim.cmd.colorscheme("best-tokyo-night-tailored")
-  end,
-}
+## Language Servers
+
+The colors are most accurate with Tree-sitter and a language server that provides semantic tokens. Two common servers need attention:
+
+- **Go:** `gopls` does not send semantic tokens by default. Enable them in its settings:
+  ```lua
+  gopls = { settings = { gopls = { semanticTokens = true } } }
+  ```
+- **Python:** `pyright` does not support semantic tokens. Use `basedpyright` instead.
+
+## Development
+
+```text
+neovim/
+├── colors/                   Colorscheme entry points
+├── after/
+│   ├── queries/              Additional Tree-sitter captures
+│   └── syntax/               Regex fallback for buffers without a parser
+└── lua/best-themes/
+    ├── init.lua              Loads a colorscheme
+    ├── highlights.lua        Defines the highlight groups
+    ├── semantic.lua          Colors language server tokens
+    ├── syntax_support.lua    Regex fallback for buffers without a parser
+    ├── rules.lua             Generated
+    └── palettes/             Generated
 ```
+
+To change a color, edit `themes/roles.json` in the repository root and run `node scripts/build-themes.mjs`.
+
+## Credits
+
+Both themes are modified versions of existing work, used under the MIT License:
+
+- **Tokyo Night Tailored** is based on [Tokyo Night Dark Enhanced](https://github.com/Venage5603/Tokyo-Night-Dark-Enhanced) by Venage5603, which builds on [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) by Enkia.
+- **Catppuccin Mocha Tailored** is based on [Catppuccin for VS Code](https://github.com/catppuccin/vscode) by the [Catppuccin](https://github.com/catppuccin/catppuccin) team.
+
+## License
+
+Released under the [MIT License](LICENSE). Upstream copyright notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

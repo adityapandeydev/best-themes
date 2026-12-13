@@ -1,29 +1,27 @@
-# Best Themes — Zed Extension
+# Best Themes for Zed
 
-This directory contains the Zed theme extension for **Best Themes**. It includes:
+Two dark themes that use the same syntax colors in every language:
 
 - **Best Theme - Tokyo Night Tailored**
 - **Best Theme - Catppuccin Mocha Tailored**
 
-Both follow the same roles as the VS Code themes: a function, parameter or type has the same colour in every language.
+Each kind of token, such as a function, parameter, type, or constant, has one color per theme. The colors match the VS Code and Neovim versions as closely as Zed allows.
 
----
+## Recommended Settings
 
-## 🧠 Recommended settings
+Zed turns language server colors off by default, and a theme cannot change settings. Without them, parameters and enum members, for example, often look like ordinary variables. To enable them:
 
-A Zed theme cannot change settings, and Zed leaves language server colours off by default. Without them, parameters and enum members, for example, often look like plain variables. To turn them on, once:
+1. Open your settings file with `zed: open settings file` from the command palette.
+2. Copy the settings below into it, inside the outer `{ }`. If you already have a `global_lsp_settings` entry, add `semantic_token_rules` to it.
 
-1. Open your `settings.json` (command palette: `zed: open settings file`).
-2. Copy the settings below into it, inside the outer `{ }`. If you already have a `global_lsp_settings` entry, add `semantic_token_rules` to that one.
-
-| Setting | What it does |
+| Setting | Purpose |
 |---|---|
-| `semantic_tokens` | Uses the language server's colours on top of Zed's own highlighting |
-| `colorize_brackets` | Colours brackets by nesting depth, as in VS Code |
-| `semantic_token_rules` | Says which colour each kind of token gets. These rules only take effect while one of these themes is active |
+| `semantic_tokens` | Applies language server colors on top of Zed's own highlighting |
+| `colorize_brackets` | Colors brackets by nesting depth, as in VS Code |
+| `semantic_token_rules` | Assigns a color to each kind of token. Only takes effect while one of these themes is active |
 
 <details>
-<summary><strong>Show the settings to copy</strong></summary>
+<summary>Show settings</summary>
 
 <!-- settings:start -->
 ```json
@@ -130,39 +128,41 @@ A Zed theme cannot change settings, and Zed leaves language server colours off b
 
 </details>
 
-The same settings are in [`settings-snippet.jsonc`](settings-snippet.jsonc).
+The same settings are available in [settings-snippet.jsonc](settings-snippet.jsonc).
 
-### Known differences from VS Code
+## Known Differences from VS Code
 
-Zed's Tree-sitter highlighting cannot tell some things apart, so a few differences from VS Code remain even with these settings:
+Zed's highlighting does not distinguish some tokens, so a few differences remain even with these settings:
 
-- Java and C primitive types (`int`, `double`) have the type colour, and Java's `this` has the variable colour.
-- The `@` of Java and TypeScript annotations has the operator colour.
-- Format specifiers in C strings (`%d`) have the string colour.
-- In Catppuccin, the `.` and `:` between names have the punctuation colour.
+- Java and C primitive types, such as `int` and `double`, use the type color.
+- `this` in Java uses the variable color.
+- The `@` in Java and TypeScript annotations uses the operator color.
+- Format specifiers in C strings, such as `%d`, use the string color.
+- In Catppuccin Mocha Tailored, the `.` and `:` between names use the punctuation color.
 
----
+## Development
 
-## 📁 Directory Structure
+`themes/best-themes.json`, `settings-snippet.jsonc`, and the settings in this README are generated. To change a color, edit `themes/roles.json` in the repository root and run:
 
-```text
-zed/
-├── extension.toml           # Zed extension manifest
-├── settings-snippet.jsonc   # Generated: settings to copy
-├── themes/
-│   └── best-themes.json     # Generated: both themes
-├── LICENSE
-└── README.md
+```sh
+node scripts/build-themes.mjs
 ```
 
-To change a colour, edit `themes/roles.json` in the repository root and run `node scripts/build-themes.mjs`. `themes/mappings/zed.json` says which Zed styles belong to each role.
+To test a local copy:
 
----
+1. Run `zed: extensions` from the command palette.
+2. Select **Install Dev Extension** and choose the `zed/` directory of this repository.
+3. Run `theme selector: toggle` and select a theme.
 
-## 🛠️ Local Development & Testing
+After a rebuild, select **Rebuild** next to the extension on the same page.
 
-1. Open the command palette in Zed (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run `zed: extensions`.
-2. Click **Install Dev Extension** and select the `zed/` folder of this repository.
-3. Pick a theme with `theme selector: toggle` (`Ctrl+K Ctrl+T` / `Cmd+K Cmd+T`).
+## Credits
 
-After rebuilding the themes, click **Rebuild** next to the extension on the same page.
+Both themes are modified versions of existing work, used under the MIT License:
+
+- **Tokyo Night Tailored** is based on [Tokyo Night Dark Enhanced](https://github.com/Venage5603/Tokyo-Night-Dark-Enhanced) by Venage5603, which builds on [Tokyo Night](https://github.com/enkia/tokyo-night-vscode-theme) by Enkia.
+- **Catppuccin Mocha Tailored** is based on [Catppuccin for VS Code](https://github.com/catppuccin/vscode) by the [Catppuccin](https://github.com/catppuccin/catppuccin) team.
+
+## License
+
+Released under the [MIT License](LICENSE). Upstream copyright notices are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
